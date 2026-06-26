@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Turntable — A JavaScript Music Player</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="console" aria-label="Music player">
+
+    <!-- ============ PLATTER ============ -->
+    <div class="deck">
+      <div class="deck__platter-well">
+        <div class="deck__platter" id="platter">
+          <img class="deck__art" id="albumArt" src="" alt="">
+          <div class="deck__spindle"></div>
+        </div>
+        <div class="deck__tonearm is-lifted" id="tonearm">
+          <div class="deck__tonearm-pivot"></div>
+          <div class="deck__tonearm-stem"></div>
+          <div class="deck__tonearm-head"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ NOW PLAYING ============ -->
+    <section class="now-playing">
+      <p class="now-playing__eyebrow">Now spinning</p>
+      <h1 class="now-playing__title" id="songTitle">—</h1>
+      <p class="now-playing__artist" id="songArtist">—</p>
+
+      <div class="scrubber">
+        <span class="scrubber__time" id="currentTime">0:00</span>
+        <input type="range" class="scrubber__track" id="seek" min="0" max="100" value="0" step="0.1" aria-label="Seek">
+        <span class="scrubber__time" id="duration">0:00</span>
+      </div>
+
+      <div class="transport">
+        <button class="transport__btn transport__btn--shuffle" id="shuffleBtn" aria-label="Toggle shuffle" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M3 6h3.5c1.2 0 2.3.6 3 1.6L15 17a3 3 0 0 0 2.5 1.5H21M3 18h3.5c1.2 0 2.3-.6 3-1.6l.7-1" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.5 3l3 3-3 3M18.5 15l3 3-3 3" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+
+        <button class="transport__btn transport__btn--prev" id="prevBtn" aria-label="Previous track">
+          <svg viewBox="0 0 24 24" width="22" height="22"><path d="M18 6v12L7 12l11-6z" fill="currentColor"/><rect x="4" y="6" width="2" height="12" fill="currentColor"/></svg>
+        </button>
+
+        <button class="transport__btn transport__btn--play" id="playBtn" aria-label="Play">
+          <svg class="icon-play" viewBox="0 0 24 24" width="26" height="26"><path d="M7 5l13 7-13 7V5z" fill="currentColor"/></svg>
+          <svg class="icon-pause" viewBox="0 0 24 24" width="26" height="26" style="display:none"><rect x="6" y="5" width="4" height="14" fill="currentColor"/><rect x="14" y="5" width="4" height="14" fill="currentColor"/></svg>
+        </button>
+
+        <button class="transport__btn transport__btn--next" id="nextBtn" aria-label="Next track">
+          <svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 6v12l11-6L6 6z" fill="currentColor"/><rect x="18" y="6" width="2" height="12" fill="currentColor"/></svg>
+        </button>
+
+        <button class="transport__btn transport__btn--repeat" id="repeatBtn" aria-label="Toggle autoplay next track" aria-pressed="true">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M17 2l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+
+      <div class="volume">
+        <svg class="volume__icon" id="volIcon" viewBox="0 0 24 24" width="18" height="18">
+          <path d="M4 9v6h4l5 5V4L8 9H4z" fill="currentColor"/>
+          <path d="M16.5 8.5a5 5 0 0 1 0 7" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+        </svg>
+        <input type="range" class="volume__fader" id="volume" min="0" max="100" value="70" aria-label="Volume">
+        <span class="volume__value" id="volumeValue">70</span>
+      </div>
+    </section>
+
+    <!-- ============ PLAYLIST ============ -->
+    <section class="crate" aria-label="Playlist">
+      <div class="crate__head">
+        <h2 class="crate__title">Crate</h2>
+        <span class="crate__count" id="trackCount">01 / 06</span>
+      </div>
+      <ul class="crate__list" id="playlist"></ul>
+    </section>
+
+  </main>
+
+  <audio id="audio" preload="metadata"></audio>
+
+<script src="player.js"></script>
+</body>
+</html>
